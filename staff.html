@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>kynd · staff orders</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Fraunces:wght@600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:#f4efe9;color:#0f3b2a;font-family:'DM Sans',system-ui,sans-serif}
+button{font-family:inherit}h1,h2{font-family:'Fraunces',Georgia,serif}
+
+
+.sbar{position:sticky;top:0;z-index:2;background:#0f3b2a;color:#fff;padding:14px 22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.sbar h1{margin:0;font-size:1.5rem;color:#f6a9c4}
+.sbar .st{display:flex;gap:10px;flex-wrap:wrap}.sbar .st span{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.9rem}
+.sbar .ac{display:flex;gap:8px;flex-wrap:wrap}
+.sbtn{border:2px solid #f6a9c4;background:transparent;color:#f6a9c4;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
+.sbtn.on{background:#f6a9c4;color:#0f3b2a}
+.scols{display:grid;grid-template-columns:repeat(3,minmax(250px,1fr));gap:18px;padding:20px 22px;align-items:start}
+@media(max-width:820px){.scols{grid-template-columns:1fr}}
+.scols .scol{padding:0!important;margin:0!important;background:none!important;min-height:0!important}
+.scol h2{margin:0 0 12px;font-size:1.15rem;display:flex;justify-content:space-between;align-items:center}
+.scol h2 b{background:#0f3b2a;color:#fff;border-radius:999px;padding:2px 12px;font-size:.9rem}
+.scol.c-new h2{color:#c4376b}.scol.c-prep h2{color:#a8650f}.scol.c-ready h2{color:#1c7a3a}
+.sempty{border:2px dashed #cdbfb2;border-radius:16px;padding:22px;text-align:center;color:#8a7d70}
+.oc{background:#fff;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(15,59,42,.08);border-left:8px solid #f6a9c4}
+.c-prep .oc{border-color:#e8a33a}.c-ready .oc{border-color:#1c7a3a}.oc.late{box-shadow:0 0 0 3px #e5484d}
+.oc .oh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.oc .oh b{font-size:1.5rem}
+.oc .ot{font-size:.85rem;color:#8a7d70}.oc.late .ot{color:#e5484d;font-weight:800}
+.oc .ow{margin:6px 0;font-size:.95rem}.oc .ow a{color:inherit;font-weight:700}
+.oc .tg{display:inline-block;background:#e8f1ec;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:800;margin-right:6px}.oc .tg.dl{background:#ffe2ea}
+.oc .nt{background:#fff4c2;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:.9rem}
+.oc ul{list-style:none;margin:10px 0;padding:0}.oc li{padding:8px 0;border-top:1px solid #efe7de}
+.oc li b{font-size:1.05rem}.oc li i{font-style:normal;background:#f6a9c4;border-radius:999px;padding:1px 9px;font-size:.75rem;font-weight:800;margin-left:6px}
+.oc li small{display:block;color:#a8650f;font-weight:700}.oc li em{display:block;font-style:normal;color:#6f655b;font-size:.82rem}
+.oc .of{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:6px}
+.oc .of strong{font-size:1.05rem}
+.oc .go{flex:1;border:0;border-radius:999px;padding:11px 16px;background:#0f3b2a;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.oc .cx{border:2px solid #e5484d;color:#e5484d;background:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}
+.shist{margin:0 22px 30px;background:#fff;border-radius:18px;padding:16px}
+.shist h2{margin:0 0 8px;font-size:1.1rem}.shist table{width:100%;border-collapse:collapse;font-size:.9rem}
+.shist td,.shist th{text-align:left;padding:7px 8px;border-top:1px solid #efe7de}
+.spin{min-height:100%;display:grid;place-items:center;background:#0f3b2a;color:#fff}
+.spin form{background:#fff;color:#0f3b2a;border-radius:22px;padding:28px;text-align:center;width:min(92vw,340px)}
+.spin input{width:100%;box-sizing:border-box;padding:12px;border:2px solid #cdbfb2;border-radius:12px;font:inherit;font-size:1.3rem;text-align:center;letter-spacing:.3em;margin:12px 0}
+.spin .err{color:#e5484d;min-height:1.2em;margin:0 0 8px}
+.spin button{width:100%;border:0;border-radius:999px;padding:12px;background:#f6a9c4;color:#0f3b2a;font:inherit;font-weight:800;cursor:pointer}
+.oc .tg.py{background:#dff3e4}.oc .tg.py.cash{background:#fff1c9}
+.oc .col{background:#0f3b2a;color:#fff;border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:700}
+.spin .em,.spin input[type=password]{letter-spacing:normal;font-size:1rem;text-align:left}
+.net{background:#e5484d;color:#fff;padding:8px 22px;font-weight:700}
+</style></head><body>
+<div id="root"></div>
+<script>
+/* ===== kynd STAFF dashboard (separate from the customer website) =====
+   Opens directly, no login. Keep this page's link for staff only. */
+const DB="https://kynd-d8df6-default-rtdb.europe-west1.firebasedatabase.app";
+const root=document.getElementById("root");
+let orders=[],seen=new Set(),first=true,showHist=false,sound=false,ctx=null,flash=null,net=false,lastSig="",poll=null;
+const esc=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ago=t=>{const m=Math.floor((Date.now()-t)/60000);return m<1?"just now":m<60?m+" min ago":Math.floor(m/60)+" h "+m%60+" min ago"};
+const beep=()=>{if(!sound)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();[0,.22].forEach((d,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=i?1046:784;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.2,ctx.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d+.3);o.start(ctx.currentTime+d);o.stop(ctx.currentTime+d+.32)})}catch(e){}};
+
+// ---- Firebase (plain web requests, no libraries) ----
+async function api(path,method,body,query){
+  const r=await fetch(DB+path+".json"+(query?"?"+query.replace(/^&/,""):""),{method:method||"GET",headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
+  if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
+
+// ---- orders ----
+const NEXT={new:["prep","Start preparing"],prep:["ready","Mark ready"],ready:["done","Handed over ✓"]};
+async function load(){
+  try{
+    const since=Date.now()-3*864e5,d=await api("/orders","GET",null,"&orderBy="+encodeURIComponent('"t"')+"&startAt="+since);
+    orders=Object.entries(d||{}).map(([id,o])=>({...o,id,lines:Object.values(o.lines||{}).map(l=>({...l,ex:Object.values(l.ex||[])}))}));
+    net=false}
+  catch(e){net=true}
+  render()}
+function card(o){const late=o.status==="new"&&Date.now()-o.t>600000,del=o.how==="Delivery";
+  return `<div class="oc${late?" late":""}" data-id="${esc(o.id)}"><div class="oh"><b>#${esc(o.num)}</b><span class="ot">${ago(o.t)}</span></div>
+  <div class="ow"><span class="tg${del?" dl":""}">${del?"Delivery":"Pick up"}</span><span class="tg py${o.pay==="Cash"?" cash":""}">${o.pay==="Visa"?"💳 Visa":o.pay==="Cash"?"💵 Cash":"—"}</span><b>${esc(o.name)}</b> · <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a></div>
+  ${o.addr?`<div class="ow">📍 ${esc(o.addr)}</div>`:""}${o.note?`<div class="nt">📝 ${esc(o.note)}</div>`:""}
+  <ul>${o.lines.map(l=>`<li><b>${esc(l.q)}×</b> ${esc(l.n)}${l.v?`<i>${esc(l.v)}</i>`:""}${l.ex.length?`<small>+ ${l.ex.map(esc).join(", ")}</small>`:""}<em>${esc(l.recipe||"")}</em></li>`).join("")}</ul>
+  <div class="col">Collect ${esc(o.total)} EGP · ${o.pay==="Visa"?"Visa card":"Cash"} · ${del?"on delivery":"at the counter"}</div>
+  <div class="of"><strong>${esc(o.total)} EGP</strong><button class="cx" data-a="cancel">Cancel</button></div>
+  <div class="of"><button class="go" data-a="next">${NEXT[o.status][1]}</button></div></div>`}
+const col=(cls,title,list)=>`<section class="scol ${cls}"><h2>${title}<b>${list.length}</b></h2>${list.length?list.map(card).join(""):'<div class="sempty">Nothing here</div>'}</section>`;
+function render(){
+  const today=new Date().toDateString(),td=orders.filter(o=>new Date(o.t).toDateString()===today),ok=td.filter(o=>o.status!=="cancelled");
+  const act=st=>orders.filter(o=>o.status===st).sort((a,b)=>a.t-b.t),sum=p=>ok.filter(o=>!p||o.pay===p).reduce((a,o)=>a+o.total,0);
+  const hist=orders.filter(o=>o.status==="done"||o.status==="cancelled").sort((a,b)=>b.t-a.t).slice(0,40);
+  const sig=JSON.stringify([orders.map(o=>[o.id,o.status]),showHist,sound,net,Math.floor(Date.now()/60000)]);
+  if(sig===lastSig&&!first)return;lastSig=sig;
+  root.innerHTML=(net?`<div class="net">Can't reach the order database. Retrying…</div>`:"")+`<div class="sbar"><h1>kynd · orders</h1><div class="st"><span>Today: ${ok.length} orders</span><span>${sum()} EGP</span><span>💵 Cash: ${sum("Cash")} EGP</span><span>💳 Visa: ${sum("Visa")} EGP</span><span>Waiting: ${act("new").length}</span></div>
+  <div class="ac"><button class="sbtn${sound?" on":""}" data-a="sound">🔔 Sound ${sound?"on":"off"}</button><button class="sbtn" data-a="test">＋ Test order</button><button class="sbtn${showHist?" on":""}" data-a="hist">History</button></div></div>
+  <div class="scols">${col("c-new","New",act("new"))}${col("c-prep","Preparing",act("prep"))}${col("c-ready","Ready",act("ready"))}</div>
+  ${showHist?`<div class="shist"><h2>History</h2>${hist.length?`<table><tr><th>#</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th><th>Time</th></tr>${hist.map(o=>`<tr><td>${esc(o.num)}</td><td>${esc(o.name)}</td><td>${esc(o.total)} EGP</td><td>${esc(o.pay||"—")}</td><td>${o.status==="done"?"Completed":"Cancelled"}</td><td>${new Date(o.t).toLocaleString()}</td></tr>`).join("")}</table><p><button class="sbtn on" style="border-color:#0f3b2a;color:#0f3b2a;background:#fff" data-a="clear">Clear history</button></p>`:"<p>No finished orders yet.</p>"}</div>`:""}`;
+  const fresh=act("new").filter(o=>!seen.has(o.id));orders.forEach(o=>seen.add(o.id));
+  if(!first&&fresh.length){beep();clearInterval(flash);let n=0,t0=document.title;flash=setInterval(()=>{document.title=n++%2?t0:"🔔 New order!";if(n>8){clearInterval(flash);document.title=t0}},700)}
+  first=false}
+root.onclick=async e=>{const b=e.target.closest("[data-a]");if(!b||b.closest(".spin"))return;const a=b.dataset.a,id=b.closest(".oc")?.dataset.id;
+  if(a==="sound"){sound=!sound;if(sound)beep();return render()}
+  if(a==="hist"){showHist=!showHist;return render()}
+  try{
+    if(a==="test"){const n=Math.floor(100+Math.random()*900);await api("/orders","POST",{num:n,t:Date.now(),status:"new",total:280,name:"Test customer",phone:"0100 000 0000",how:"Pick up in store",addr:"",note:"Oat milk please",pay:Math.random()<.5?"Visa":"Cash",lines:[{n:"Latte",v:"Iced",ex:["Extra espresso shot"],q:2,unit:140,recipe:"Ice · Espresso · Steamed milk"}]});return load()}
+    if(a==="clear"){await Promise.all(orders.filter(o=>o.status==="done"||o.status==="cancelled").map(o=>api("/orders/"+o.id,"DELETE")));return load()}
+    const o=orders.find(x=>x.id===id);if(!o)return;
+    let st=null;if(a==="next")st=NEXT[o.status][0];if(a==="cancel"&&confirm("Cancel order #"+o.num+"?"))st="cancelled";
+    if(st){o.status=st;render();await api("/orders/"+id,"PATCH",{status:st});load()}
+  }catch(err){net=true;render()}};
+function start(){root.innerHTML="";load();clearInterval(poll);poll=setInterval(load,5000)}
+start();
+</script></body></html>
